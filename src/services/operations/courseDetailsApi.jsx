@@ -140,22 +140,29 @@ export const deleteCourse = async (courseId, token) => {
   }
 }
 
-
-export const getCatalogPageDetails = async (categoryId) => {
-  console.log("Api ke ander ki categoryId",categoryId);
+export const getCatalogPageDetails = async (categoryId,token) => {
+  // console.log("Api ke ander ki categoryId",categoryId);
   
   let result = null;
   try {
-    const response = await apiConnector("POST", categories.CATEGORY_PAGE_DETAILS, {
-      categoryId,
+    const response = await apiConnector("POST", categories.CATEGORY_PAGE_DETAILS, {categoryId},{
+      Authorization: `Bearer ${token}`,
     });
 
     if (!response?.data?.success) {
       throw new Error(response?.data?.message || "Could not fetch category data");
     }
-
-    result = response.data.data; 
+    
+    console.log(response.data.message);
+    
+    result = response.data.data;
+    
   } catch (error) {
+    if (error.response?.status === 429) {
+        toast.error("Too many requests. Try again after One Minute")
+        return
+    }
+
     console.error("GET_CATALOG_PAGE_API ERROR:", error);
     throw error;
   }

@@ -6,9 +6,10 @@ import { getCatalogPageDetails } from '../services/operations/courseDetailsApi';
 import { fetchCourseCategories } from '../services/operations/courseDetailsApi';
 import RenderCourses from './RenderCourses';
 import HorizontalCourseSlider from './HorizontalCourseSlider';
+import { useSelector } from "react-redux";
 
 const Catalog = () => {
-
+   const { token } = useSelector((state) => state.auth);
    const {catalogName} = useParams();
    const [catalogPageData,setCatalogPageData] = useState();
    const [categoryId,setCatagoryId] = useState("");
@@ -40,13 +41,13 @@ const Catalog = () => {
      
      useEffect(() => {
   if (!categoryId) {
-    console.log("⏸ Skipping API call because categoryId is empty");
+    console.log(" Skipping API call because categoryId is empty");
     return;
   }
 
   const getCategoryDetails = async () => {
     try {
-      const res = await getCatalogPageDetails(categoryId);
+      const res = await getCatalogPageDetails(categoryId,token);
       setCatalogPageData(res);
     } catch (error) {
       console.log(error);
